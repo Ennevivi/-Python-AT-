@@ -1,0 +1,13 @@
+test_cases:
+  - name: "检查固件版本"
+    command: "AT+VERSION"
+    expected_in_response: "v2.1.3"
+    timeout: 2
+  - name: "检查温度传感器格式"
+    command: "AT+TEMP"
+    expected_pattern: "TEMP:\\d+\\.\\d+C"
+    timeout: 1.5
+  - name: "重启设备"
+    command: "AT+REBOOT"
+    expected_in_response: "Rebooting"
+    timeout: 3
